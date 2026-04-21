@@ -1,0 +1,278 @@
+/* ContactSection.css */
+.contact-section {
+    padding: 6rem 2rem;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-card {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 4rem;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+}
+
+body.light-mode .contact-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.contact-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 3rem;
+    color: var(--text-main);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05) !important; /* Force dark background */
+    color: var(--text-main);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s;
+}
+
+body.light-mode .form-control {
+    border: 1px solid #CBD5E1;
+    background-color: #FFFFFF !important;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(32, 201, 151, 0.2);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.form-row .half {
+    flex: 1;
+}
+
+select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+body.light-mode select.form-control {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+}
+
+/* Fix visibility for select options */
+.form-control option {
+    background-color: var(--primary); /* Use deep navy background for dark mode options */
+    color: #FFFFFF;
+}
+
+body.light-mode .form-control option {
+    background-color: #FFFFFF;
+    color: #0F172A;
+}
+
+.submit-btn {
+    margin-top: 1.5rem;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--primary); /* Deep Midnight Navy for a trustworthy, premium corporate feel */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+body.light-mode .submit-btn {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.submit-btn:hover {
+    background: var(--accent); /* Changes to the brand's vibrant teal on hover */
+    color: #030816;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(32, 201, 151, 0.3);
+}
+
+@media (max-width: 768px) {
+    .contact-card {
+        padding: 2rem;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+/* Privacy Agreement Section */
+.privacy-agreement {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.agreement-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    user-select: none;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: transparent;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: rgba(32, 201, 151, 0.1);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.agreement-subtext {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding-left: 30px;
+}
+
+.view-detail {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.privacy-table-wrapper {
+    overflow-x: auto;
+}
+
+.privacy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    border: 1px solid var(--glass-border);
+}
+
+body.light-mode .privacy-table {
+    border: 1px solid #E2E8F0;
+}
+
+.privacy-table th, .privacy-table td {
+    border: 1px solid var(--glass-border);
+    padding: 1rem;
+    text-align: center;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+body.light-mode .privacy-table th, body.light-mode .privacy-table td {
+    border: 1px solid #E2E8F0;
+}
+
+.privacy-table th {
+    background: rgba(255, 255, 255, 0.05);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+body.light-mode .privacy-table th {
+    background: #F8FAFC;
+    color: #334155;
+}
+
+.privacy-table td {
+    background: transparent;
+}
+
+body.light-mode .privacy-table td {
+    background: #FFFFFF;
+}

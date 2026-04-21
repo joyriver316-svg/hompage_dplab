@@ -1,0 +1,171 @@
+/* src/components/FloatingWidget.css */
+.floating-widget-wrapper {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.floating-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.fab {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.fab-primary {
+  background-color: #000080;
+  color: white;
+}
+
+.fab-primary:hover {
+  background-color: #000060;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.fab-secondary {
+  background-color: white;
+  border: 1px solid #f0f0f0;
+}
+
+.fab-secondary:hover {
+  background-color: #fafafa;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.inquiry-form-card {
+  width: 380px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.inquiry-header {
+  background-color: #000B2B;
+  color: white;
+  padding: 24px 20px;
+}
+
+.inquiry-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.inquiry-body {
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  background: white;
+  color: #333;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #b0b0b0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #000080;
+}
+
+.form-group textarea {
+  resize: none;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #b0b0b0;
+  margin-top: 6px;
+}
+
+.count-active {
+  color: #000080;
+  font-weight: 600;
+}
+
+.consent-group {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #555;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: #000080;
+}
+
+.link-text {
+  color: #000080;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .floating-widget-wrapper {
+    bottom: 20px;
+    right: 20px;
+  }
+  .inquiry-form-card {
+    width:calc(100vw - 40px);
+  }
+}

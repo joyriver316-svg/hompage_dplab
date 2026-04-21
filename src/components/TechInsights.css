@@ -1,0 +1,238 @@
+/* TechInsights.css */
+.tech-insights-section {
+    padding: 8rem 2rem;
+    background: transparent;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+/* YouTube Featured Card */
+.youtube-featured {
+    padding: 0 !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+}
+
+.video-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    transition: transform 0.5s ease;
+}
+
+.youtube-featured:hover .video-thumbnail img {
+    transform: scale(1.05);
+}
+
+.play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.play-button {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #030816;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(32, 201, 151, 0.4);
+    transition: all 0.3s ease;
+}
+
+.youtube-featured:hover .play-button {
+    transform: scale(1.1);
+    background: #FFFFFF;
+}
+
+.video-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(11, 15, 25, 0.9) 0%, transparent 100%);
+    z-index: 3;
+}
+
+.video-info .badge {
+    background: var(--accent);
+    color: #030816;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.video-info h3 {
+    font-size: 1.5rem;
+    color: #FFFFFF;
+    margin: 0;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.card-footer {
+    padding: 1.5rem 2rem;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.visit-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* Blog Feed Card */
+.blog-feed {
+    padding: 2.5rem !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1.5rem;
+}
+
+.blog-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rss-icon {
+    color: var(--accent);
+}
+
+.blog-header h3 {
+    font-size: 1.4rem;
+    margin: 0;
+    color: var(--text-main);
+}
+
+.more-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: color 0.3s;
+}
+
+.more-link:hover {
+    color: var(--accent);
+}
+
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.post-item-link {
+    text-decoration: none;
+}
+
+.post-item {
+    padding: 1.2rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.post-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--glass-border);
+    transform: translateX(5px);
+}
+
+.post-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.post-title {
+    font-size: 1.1rem;
+    margin: 8px 0;
+    color: var(--text-main);
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+.post-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.blog-cta-btn {
+    margin-top: 2rem;
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.blog-cta-btn:hover {
+    background: var(--accent);
+    color: #030816;
+}
+
+@media (max-width: 1024px) {
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .tech-insights-section {
+        padding: 5rem 1.5rem;
+    }
+    .video-info h3 {
+        font-size: 1.2rem;
+    }
+}

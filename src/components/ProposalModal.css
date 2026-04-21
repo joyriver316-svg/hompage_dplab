@@ -1,0 +1,234 @@
+/* ProposalModal.css */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 8, 22, 0.85); /* Dark matching the theme */
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal-content {
+    max-width: 500px;
+    width: 100%;
+    padding: 3rem !important;
+    position: relative;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border-card);
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+}
+
+body.light-mode .modal-content {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.modal-close:hover {
+    color: var(--accent);
+}
+
+body.light-mode .modal-close {
+    color: #64748B;
+}
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.modal-header h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+body.light-mode .modal-header h2 {
+    color: #0F172A;
+}
+
+.modal-header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+body.light-mode .modal-header p {
+    color: #475569;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.2rem;
+}
+
+.modal-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-form label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+body.light-mode .modal-form label {
+    color: #334155;
+}
+
+.modal-form input,
+.modal-form select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+body.light-mode .modal-form input,
+body.light-mode .modal-form select {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    color: #0F172A;
+}
+
+.modal-form input::placeholder {
+    color: var(--text-muted);
+}
+
+body.light-mode .modal-form input::placeholder {
+    color: #94A3B8;
+}
+
+.modal-form input:focus,
+.modal-form select:focus {
+    border-color: var(--accent);
+}
+
+/* Fix visibility for select options */
+.modal-form select option {
+    background-color: #030816; /* Same as modal overlay/dark theme */
+    color: #FFFFFF;
+}
+
+body.light-mode .modal-form select option {
+    background-color: #FFFFFF;
+    color: #0F172A;
+}
+
+.submit-btn {
+    margin-top: 1rem;
+    padding: 16px;
+    border-radius: 8px;
+    border: none;
+    color: #030816;
+    background: var(--accent);
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(32, 201, 151, 0.3);
+    background: #FFFFFF;
+}
+
+.form-note {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+body.light-mode .form-note {
+    color: #64748B;
+}
+
+/* Success State */
+.success-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.success-container h3 {
+    font-size: 1.8rem;
+    margin: 1.5rem 0 0.8rem;
+}
+
+body.light-mode .success-container h3 {
+    color: #0F172A;
+}
+
+.success-container p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+body.light-mode .success-container p {
+    color: #475569;
+}
+
+.btn-close-success {
+    padding: 12px 40px;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-close-success:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--accent);
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        padding: 2rem !important;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .modal-header h2 {
+        font-size: 1.6rem;
+    }
+}

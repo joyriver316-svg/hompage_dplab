@@ -1,0 +1,261 @@
+.ax-agent-page {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Hero Section */
+.ax-hero {
+    padding: 180px 24px 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.ax-hero .hero-content {
+    max-width: 900px;
+    z-index: 2;
+}
+
+.ax-hero .badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(32, 201, 151, 0.1);
+    border: 1px solid rgba(32, 201, 151, 0.2);
+    border-radius: 50px;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+.ax-hero .hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+.ax-hero .hero-subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* Abstract Background Visuals */
+.ax-hero .hero-visual {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    opacity: 0.5;
+}
+
+.circuit-bg {
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 2px 2px, rgba(32, 201, 151, 0.05) 1px, transparent 0);
+    background-size: 40px 40px;
+}
+
+/* Vision Section */
+.vision-section {
+    padding: 100px 24px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.vision-card {
+    padding: 60px 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    position: relative;
+    overflow: hidden;
+}
+
+.vision-card.highlight {
+    border-color: rgba(32, 201, 151, 0.3);
+    background: linear-gradient(145deg, rgba(32, 201, 151, 0.05), transparent);
+}
+
+.vision-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+}
+
+.vision-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.vision-card li {
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+}
+
+.vision-card li .check {
+    color: var(--accent);
+}
+
+/* Core Capabilities */
+.capabilities-section {
+    padding: 120px 24px;
+}
+
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.capability-card {
+    padding: 40px;
+    text-align: center;
+}
+
+.capability-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(32, 201, 151, 0.1);
+    border-radius: 20px;
+    color: var(--accent);
+}
+
+.capability-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.capability-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Roadmap Section */
+.roadmap-section {
+    padding: 100px 24px;
+    background: rgba(0,0,0,0.3);
+}
+
+.roadmap-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 80px;
+    position: relative;
+}
+
+.roadmap-container::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    z-index: 1;
+}
+
+.roadmap-step {
+    flex: 1;
+    text-align: center;
+    padding: 0 20px;
+    z-index: 2;
+}
+
+.step-num {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--accent);
+    box-shadow: 0 0 20px rgba(32, 201, 151, 0.3);
+}
+
+.roadmap-step h4 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.roadmap-step p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* CTA */
+.ax-cta {
+    padding: 150px 24px;
+    text-align: center;
+}
+
+.cta-box {
+    padding: 80px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, rgba(32, 201, 151, 0.1), rgba(0,0,0,0.5));
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.ax-cta h2 {
+    font-size: 3rem;
+    margin-bottom: 24px;
+}
+
+.ax-cta p {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+@media (max-width: 968px) {
+    .vision-grid, .capabilities-grid {
+        grid-template-columns: 1fr;
+    }
+    .roadmap-container {
+        flex-direction: column;
+        gap: 60px;
+    }
+    .roadmap-container::before {
+        display: none;
+    }
+}

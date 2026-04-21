@@ -1,0 +1,242 @@
+/* BridgePage.css */
+.bridge-page {
+    padding-top: 100px;
+    background: var(--bg-dark);
+    color: var(--text-main);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Hero Section */
+.bridge-hero {
+    padding: 6rem 0 4rem;
+    text-align: center;
+}
+
+.kb-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(32, 201, 151, 0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2rem;
+}
+
+.bridge-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.bridge-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Modules Grid */
+.modules-section {
+    padding: 4rem 0;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.module-card {
+    padding: 2.5rem !important;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+}
+
+.module-icon-wrap {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.module-header {
+    margin-bottom: 1.5rem;
+}
+
+.module-sub {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.module-header h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.module-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.module-features {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.module-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.module-features .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+/* Process Flow */
+.process-flow {
+    padding: 6rem 0;
+}
+
+.flow-card {
+    padding: 4rem !important;
+    text-align: center;
+}
+
+.flow-header {
+    margin-bottom: 4rem;
+}
+
+.flow-header h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.flow-header p {
+    color: var(--text-muted);
+}
+
+.flow-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    justify-content: center;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-muted);
+    transition: all 0.3s;
+}
+
+.flow-step.active {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05);
+    border-width: 2px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.flow-step span {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.flow-arrow {
+    color: var(--glass-border);
+}
+
+/* Footer CTA */
+.bridge-footer-cta {
+    padding: 4rem 0 8rem;
+}
+
+.cta-wrap {
+    padding: 4rem !important;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(3, 8, 22, 0.8), rgba(0, 43, 91, 0.3));
+}
+
+.cta-wrap h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 2.5rem;
+}
+
+.cta-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .modules-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .flow-steps {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .bridge-title {
+        font-size: 2.5rem;
+    }
+    .cta-btns {
+        flex-direction: column;
+    }
+}

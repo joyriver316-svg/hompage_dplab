@@ -1,0 +1,61 @@
+.footer {
+  padding: 60px 24px;
+  border-top: 1px solid rgba(0, 209, 255, 0.1);
+  margin-top: 60px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.footer-info p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.footer-info .footer-company {
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.footer-info .copyright {
+  margin-top: 20px;
+  font-size: 0.85rem;
+}
+
+.footer-links h4 {
+  color: var(--text-main);
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.family-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  padding: 8px 16px;
+  background: rgba(0, 209, 255, 0.05);
+  border: 1px solid rgba(0, 209, 255, 0.3);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.family-link:hover {
+  background: rgba(0, 209, 255, 0.15);
+  box-shadow: 0 0 10px rgba(0, 209, 255, 0.2);
+}
