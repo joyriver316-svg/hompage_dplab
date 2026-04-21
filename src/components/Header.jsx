@@ -1,13 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 import './Header.css';
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [theme, setTheme] = useState('dark');
+  const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    // Close mobile menu on route change
+    setMobileOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (theme === 'light') {
@@ -41,16 +47,17 @@ const Header = () => {
   };
 
   return (
-    <header className={`header ${scrolled ? 'header-scrolled glass' : ''}`}>
+    <header className={`header ${scrolled ? 'header-scrolled glass' : ''} ${mobileOpen ? 'header-mobile-open' : ''}`}>
       <div className="header-container">
-        <div 
-          className="logo" 
+        <div
+          className="logo"
           onClick={() => {
             if (location.pathname === '/') {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
               navigate('/');
             }
+            setMobileOpen(false);
           }}
           style={{ cursor: 'pointer', textDecoration: 'none' }}
         >
@@ -59,17 +66,27 @@ const Header = () => {
             <span style={{ color: 'var(--logo-lab)', transition: 'color 0.3s ease' }}>Lab</span>
           </span>
         </div>
-        <nav className="gnb">
-          <Link to="/company" className="nav-link" style={{textDecoration: 'none'}}>Company</Link>
-          <button onClick={() => handleScrollTo('business')} className="nav-link" style={{background: 'none', border: 'none', cursor: 'pointer'}}>Business</button>
-          <Link to="/solution" className="nav-link highlight-link">
+
+        <button
+          className="hamburger-btn"
+          onClick={() => setMobileOpen(prev => !prev)}
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
+        <nav className={`gnb ${mobileOpen ? 'gnb--open' : ''}`}>
+          <Link to="/company" className="nav-link" style={{textDecoration: 'none'}} onClick={() => setMobileOpen(false)}>Company</Link>
+          <button onClick={() => { handleScrollTo('business'); setMobileOpen(false); }} className="nav-link" style={{background: 'none', border: 'none', cursor: 'pointer'}}>Business</button>
+          <Link to="/solution" className="nav-link highlight-link" onClick={() => setMobileOpen(false)}>
             <span className="text-gradient">KNOWLEARN</span>
           </Link>
-          <button onClick={() => handleScrollTo('contact')} className="nav-link" style={{background: 'none', border: 'none', cursor: 'pointer'}}>Contact</button>
-          
-          <button 
-            onClick={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')} 
-            className="nav-link" 
+          <button onClick={() => { handleScrollTo('contact'); setMobileOpen(false); }} className="nav-link" style={{background: 'none', border: 'none', cursor: 'pointer'}}>Contact</button>
+
+          <button
+            onClick={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')}
+            className="nav-link theme-toggle-btn"
             style={{background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-main)', display: 'flex', alignItems: 'center', marginLeft: '10px'}}
             aria-label="Toggle Theme"
           >

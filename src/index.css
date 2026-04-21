@@ -210,3 +210,97 @@ body.light-mode .btn-secondary:hover {
   background-clip: text;
 }
 
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE — global mobile/tablet shim
+   Applied across all pages/components. Specific component CSS
+   may still add further tweaks.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Fluid media */
+img, svg, video, iframe { max-width: 100%; height: auto; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  html { font-size: 15px; }
+  .header-container,
+  .hero-content,
+  .section-container,
+  .footer-container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  html { font-size: 14px; }
+
+  /* Header is handled in Header.css (hamburger + drawer) */
+
+  /* Hero */
+  .hero-section { height: auto; min-height: 85vh; padding: 90px 0 60px; }
+  .hero-title { font-size: 2rem !important; line-height: 1.25 !important; }
+  .hero-subtitle { font-size: 1rem !important; padding: 0 8px; }
+  .hero-buttons {
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-top: 32px !important;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .primary-button {
+    width: 100%;
+    padding: 14px 24px !important;
+    font-size: 1rem !important;
+  }
+  .scroll-indicator { bottom: 20px; }
+
+  /* Section spacing */
+  section { padding-top: 48px !important; padding-bottom: 48px !important; }
+
+  /* Footer stacks */
+  .footer { padding: 40px 16px !important; margin-top: 40px !important; }
+  .footer-container {
+    flex-direction: column !important;
+    gap: 24px !important;
+    padding: 0 !important;
+  }
+
+  /* Modals full-width */
+  .modal-content,
+  .modal-box {
+    margin: 16px !important;
+    max-width: calc(100vw - 32px) !important;
+    width: calc(100vw - 32px) !important;
+    max-height: calc(100vh - 32px) !important;
+    overflow-y: auto !important;
+  }
+  .modal-form .form-grid,
+  .modal-form .form-row,
+  .form-grid,
+  .form-row {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .form-group.half { width: 100% !important; }
+
+  /* Contact card / forms */
+  .contact-card { padding: 24px 16px !important; }
+  .contact-title { font-size: 1.6rem !important; }
+
+  /* Particle backgrounds can cost CPU — ok to keep but lighter */
+  .particles-bg { opacity: 0.7; }
+
+  /* Prevent any accidental horizontal overflow */
+  body { overflow-x: hidden; }
+  button { -webkit-tap-highlight-color: transparent; }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  html { font-size: 13px; }
+  .hero-title { font-size: 1.7rem !important; }
+  section { padding-top: 36px !important; padding-bottom: 36px !important; }
+}
+

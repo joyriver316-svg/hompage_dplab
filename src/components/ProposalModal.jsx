@@ -5,13 +5,42 @@ import './ProposalModal.css';
 
 const ProposalModal = ({ isOpen, onClose }) => {
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState(null);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Simulating submission
-        setTimeout(() => {
+        if (submitting) return;
+        const fd = new FormData(e.currentTarget);
+        const payload = {
+            form_type: 'dplab_proposal',
+            inquiry_type: '구축 사례 제안서 신청',
+            company_name: fd.get('company') || '',
+            contact_person: fd.get('name') || '',
+            phone: '-',
+            email: fd.get('email') || '',
+            inquiry_content: `관심 솔루션: ${fd.get('solution') || '미지정'}`,
+            additional_fields: {
+                interested_solution: fd.get('solution') || '',
+            },
+            source: 'dplab.kr',
+            referrer_url: typeof window !== 'undefined' ? window.location.href : null,
+        };
+        setSubmitting(true);
+        setSubmitError(null);
+        try {
+            const res = await fetch('/api/consultations/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            if (!res.ok) throw new Error(`서버 응답 오류 (HTTP ${res.status})`);
             setIsSubmitted(true);
-        }, 800);
+        } catch (err) {
+            setSubmitError(err.message || '전송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     if (!isOpen) return null;
@@ -42,28 +71,33 @@ const ProposalModal = ({ isOpen, onClose }) => {
                                     <div className="form-grid">
                                         <div className="form-group">
                                             <label>이름 *</label>
-                                            <input type="text" placeholder="홍길동" required />
+                                            <input type="text" name="name" placeholder="홍길동" required />
                                         </div>
                                         <div className="form-group">
                                             <label>직장 이메일 *</label>
-                                            <input type="email" placeholder="name@company.com" required />
+                                            <input type="email" name="email" placeholder="name@company.com" required />
                                         </div>
                                     </div>
                                     <div className="form-group">
                                         <label>회사명 *</label>
-                                        <input type="text" placeholder="디피랩" required />
+                                        <input type="text" name="company" placeholder="디피랩" required />
                                     </div>
                                     <div className="form-group">
                                         <label>관심 솔루션 *</label>
-                                        <select required defaultValue="">
+                                        <select name="solution" required defaultValue="">
                                             <option value="" disabled>솔루션을 선택하세요</option>
                                             <option value="aicall">AI Call (AICC)</option>
                                             <option value="ontology">Ontology Automation</option>
                                             <option value="total">전체 구축 사례</option>
                                         </select>
                                     </div>
-                                    <button type="submit" className="submit-btn text-gradient-bg">
-                                        <span>제안서 받기</span>
+                                    {submitError && (
+                                        <div className="form-error" style={{ marginBottom: '10px', color: '#d04444' }}>
+                                            {submitError}
+                                        </div>
+                                    )}
+                                    <button type="submit" className="submit-btn text-gradient-bg" disabled={submitting}>
+                                        <span>{submitting ? '전송 중...' : '제안서 받기'}</span>
                                         <Send size={18} />
                                     </button>
                                 </form>
